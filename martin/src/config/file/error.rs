@@ -55,7 +55,7 @@ pub enum ConfigFileError {
     #[error("Failed to load fonts from {1}: {0}")]
     FontResolutionFailed(#[source] martin_core::fonts::FontError, PathBuf),
 
-    #[cfg(feature = "pmtiles")]
+    #[cfg(any(feature = "pmtiles", feature = "geoparquet"))]
     #[error("Failed to parse object store URL of {1}: {0}")]
     ObjectStoreUrlParsing(object_store::Error, String),
 }

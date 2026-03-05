@@ -41,6 +41,9 @@ actix-web-prom = "0.10.0"
 actix-web-static-files = "4"
 anyhow = "1.0"
 approx = "0.5.1"
+arrow = "56"
+arrow-array = "56"
+arrow-schema = "56"
 async-trait = "0.1"
 base64 = "0.22.1"
 bit-set = "0.8"
@@ -55,6 +58,13 @@ env_logger = "0.11"
 flate2 = "1"
 flume = "0.12"
 futures = "0.3"
+geoarrow-array = "0.6.2"
+geoarrow-schema = "0.6.2"
+geoparquet = { version = "0.6.2", features = ["async"] }
+geo = "0.32.0"
+geo-traits = { version = "0.3", features = ["geo-types"] }
+geo-types = "0.7"
+geozero = { version = "0.14.0", features = ["with-wkb", "with-mvt"] }
 image = "0.25.8"
 indoc = "2"
 insta = "1.44.3"
@@ -68,15 +78,19 @@ martin-tile-utils = { path = "./martin-tile-utils", version = "0.6.8" }
 mbtiles = { path = "./mbtiles", version = "0.15.0" }
 md5 = "0.8.0"
 moka = { version = "0.12", features = ["future"] }
+mvt = "0.10.3"
 num_cpus = "1"
-object_store = { version = "0.13.0", features = ["gcp", "aws", "azure", "fs", "http"] }
+object_store = { version = "0.12.0", features = ["gcp", "aws", "azure", "fs", "http"] }
 pbf_font_tools = { version = "3.0.0", features = ["freetype"] }
-pmtiles = { version = "0.19.1", features = ["tilejson", "object-store"] }
+pmtiles = { version = "0.18.2", features = ["tilejson", "object-store"] }
+parquet = { version = "56", features = ["object_store", "async"] }
 png = "0.18.0"
 postgis = "0.9"
 postgres = { version = "0.19", features = ["with-time-0_3", "with-uuid-1", "with-serde_json-1"] }
 postgres-protocol = "0.6"
 pretty_assertions = "1"
+prost = "0.14.3"
+rayon = "1.11.0"
 regex = "1"
 rstest = "0.26.1"
 rustls = "0.23.31"

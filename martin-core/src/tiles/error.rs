@@ -22,6 +22,11 @@ pub enum MartinCoreError {
     #[error(transparent)]
     CogError(#[from] super::cog::CogError),
 
+    /// Errors that can occur during [`geoparquet`](crate::tiles::geoparquet) processing operations.
+    #[cfg(feature = "geoparquet")]
+    #[error(transparent)]
+    GeoParquetError(#[from] super::geoparquet::GeoParquetError),
+
     /// Errors occurring from other sources, not implemented by `martin-core`.
     #[error(transparent)]
     OtherError(#[from] Box<dyn std::error::Error>),

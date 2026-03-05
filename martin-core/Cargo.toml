@@ -14,6 +14,7 @@ homepage.workspace = true
 [features]
 default = [
     "fonts",
+    "geoparquet",
     "mbtiles",
     "pmtiles",
     "postgres",
@@ -42,6 +43,25 @@ fonts = [
     "dep:itertools",
     "dep:dashmap",
 ]
+geoparquet = [
+    "dep:arrow",
+    "dep:arrow-array",
+    "dep:arrow-schema",
+    "dep:geoarrow-schema",
+    "dep:geoarrow-array",
+    "dep:geo-traits",
+    "dep:geoparquet",
+    "dep:geo",
+    "dep:geozero",
+    "dep:mvt",
+    "dep:parquet",
+    "dep:object_store",
+    "dep:geo-types",
+    "dep:serde_json",
+    "dep:futures",
+    "dep:rayon",
+    "_tiles",
+]
 sprites = [
     "dep:actix-web",
     "dep:spreet",
@@ -50,7 +70,7 @@ sprites = [
     "dep:futures",
     "dep:dashmap",
 ]
-styles = ["tokio/fs", "dep:dashmap"]
+styles = ["dep:walkdir", "tokio/fs", "dep:dashmap"]
 mbtiles = ["dep:mbtiles", "_tiles"]
 pmtiles = ["dep:pmtiles", "dep:object_store", "_tiles"]
 _tiles = ["dep:base64"]
@@ -61,21 +81,36 @@ maplibre_native = { workspace = true, optional = true }
 
 [dependencies]
 actix-web = { workspace = true, optional = true }
+arrow = { workspace = true, optional = true }
+arrow-array = { workspace = true, optional = true }
+arrow-schema = { workspace = true, optional = true }
 async-trait.workspace = true
 base64  = { workspace = true, optional = true }
 bit-set = { workspace = true, optional = true }
 dashmap = { workspace = true, optional = true }
 deadpool-postgres = { workspace = true, optional = true }
 futures = { workspace = true, optional = true }
+geo-traits = { workspace = true, optional = true, features = ["geo-types"] }
+geo-types = { workspace = true, optional = true }
+geoarrow-array = { workspace = true, optional = true }
+geoarrow-schema = { workspace = true, optional = true }
+geoparquet = { workspace = true, optional = true, features = ["async"] }
+geozero = { workspace = true, optional = true, features = ["with-wkb", "with-mvt"] }
+geo = { workspace = true, optional = true }
 itertools = { workspace = true, optional = true }
+log.workspace = true
 martin-tile-utils.workspace = true
 mbtiles = { workspace = true, optional = true }
 moka.workspace = true
-object_store = { workspace = true, optional = true }
+mvt = { workspace = true, optional = true }
+object_store = { workspace = true, optional = true, features = ["gcp", "aws", "azure", "fs", "http"] }
+parquet = { workspace = true, optional = true, features = ["object_store", "async"] }
 pbf_font_tools = { workspace = true, optional = true }
 pmtiles = { workspace = true, optional = true }
 png = { workspace = true, optional = true }
 postgres = { workspace = true, optional = true }
+prost = { workspace = true, optional = true }
+rayon = { workspace = true, optional = true }
 regex = { workspace = true, optional = true }
 rustls = { workspace = true, optional = true }
 rustls-native-certs = { workspace = true, optional = true }
@@ -92,6 +127,7 @@ tilejson.workspace = true
 tokio = { workspace = true, optional = true }
 tokio-postgres-rustls = { workspace = true, optional = true }
 tracing.workspace = true
+walkdir = { workspace = true, optional = true }
 xxhash-rust.workspace = true
 
 [dev-dependencies]

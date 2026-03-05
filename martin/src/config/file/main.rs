@@ -101,6 +101,10 @@ pub struct Config {
     #[serde(default, skip_serializing_if = "FileConfigEnum::is_none")]
     pub mbtiles: FileConfigEnum<super::mbtiles::MbtConfig>,
 
+    #[cfg(feature = "geoparquet")]
+    #[serde(default)]
+    pub geoparquet: super::geoparquet::GeoParquetConfig,
+
     #[cfg(feature = "unstable-cog")]
     #[serde(default, skip_serializing_if = "FileConfigEnum::is_none")]
     pub cog: FileConfigEnum<super::cog::CogConfig>,
@@ -160,6 +164,15 @@ impl Config {
             res.extend(self.mbtiles.get_unrecognized_keys_with_prefix("mbtiles."));
         }
 
+        #[cfg(feature = "geoparquet")]
+        {
+            self.geoparquet.finalize()?;
+            res.extend(
+                self.geoparquet
+                    .get_unrecognized_keys_with_prefix("geoparquet."),
+            );
+        }
+
         #[cfg(feature = "unstable-cog")]
         {
             self.cog.finalize()?;
@@ -201,6 +214,9 @@ impl Config {
 
         #[cfg(feature = "mbtiles")]
         let is_empty = is_empty && self.mbtiles.is_empty();
+
+        #[cfg(feature = "geoparquet")]
+        let is_empty = is_empty && self.geoparquet.is_empty();
 
         #[cfg(feature = "unstable-cog")]
         let is_empty = is_empty && self.cog.is_empty();
@@ -362,6 +378,16 @@ impl Config {
         if !self.cog.is_empty() {
             let cfg = &mut self.cog;
             let val = crate::config::file::resolve_files(cfg, idr, &["tif", "tiff"]);
+            sources_and_warnings.push(Box::pin(val));
+        }
+
+        #[cfg(feature = "geoparquet")]
+        if !self.geoparquet.is_empty() {
+            let cfg = &self.geoparquet;
+            let val = async move {
+                let sources = cfg.resolve_sources().await?;
+                Ok((sources, Vec::new()))
+            };
             sources_and_warnings.push(Box::pin(val));
         }
 

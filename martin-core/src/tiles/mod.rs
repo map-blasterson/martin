@@ -28,6 +28,10 @@ pub mod cog;
 /// Implementation of `PostgreSQL`' [`Source`].
 pub mod postgres;
 
+#[cfg(feature = "geoparquet")]
+/// Implementation of `GeoParquet`' [`Source`].
+pub mod geoparquet;
+
 mod source;
 pub use source::{BoxedSource, Source, UrlQuery};
 

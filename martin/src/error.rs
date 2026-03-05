@@ -54,6 +54,10 @@ pub enum MartinError {
     #[error(transparent)]
     CogError(#[from] martin_core::tiles::cog::CogError),
 
+    #[cfg(feature = "geoparquet")]
+    #[error(transparent)]
+    GeoParquetError(#[from] martin_core::tiles::geoparquet::GeoParquetError),
+
     #[error(transparent)]
     ConfigFileError(#[from] crate::config::file::ConfigFileError),
 

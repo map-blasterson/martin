@@ -325,6 +325,30 @@ pub fn get_zoom_precision(zoom: u8) -> usize {
     if log > 0.0 { 0 } else { -log.ceil() as usize }
 }
 
+/// transform WGS84 latitude to Web Mercator Y in degrees (for tile coordinates)
+#[must_use]
+pub fn lat_to_merc_y(lat: f64) -> f64 {
+    (((lat.to_radians() / 2.0 + PI / 4.0).tan()).ln()).to_degrees()
+}
+
+/// transform WGS84 longitude to Web Mercator X in degrees (for tile coordinates)
+#[must_use]
+pub fn lon_to_merc_x(lon: f64) -> f64 {
+    lon
+}
+
+/// transform Web Mercator Y in degrees to WGS84 latitude (for tile coordinates)
+#[must_use]
+pub fn merc_y_to_lat(y: f64) -> f64 {
+    (2.0 * y.to_radians().exp().atan() - PI / 2.0).to_degrees()
+}
+
+/// transform Web Mercator X in degrees to WGS84 longitude (for tile coordinates)
+#[must_use]
+pub fn merc_x_to_lon(x: f64) -> f64 {
+    x
+}
+
 /// transform [`WebMercator`](https://epsg.io/3857) to [WGS84](https://epsg.io/4326)
 // from https://github.com/Esri/arcgis-osm-editor/blob/e4b9905c264aa22f8eeb657efd52b12cdebea69a/src/OSMWeb10_1/Utils/WebMercator.cs
 #[must_use]
